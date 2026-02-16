@@ -1,0 +1,133 @@
+<form #form="ngForm" (ngSubmit)="mostrarMensaje(form)">
+
+<div class="campo">
+  <label>Nombre:</label>
+
+  <input
+    type="text"
+    name="nombre"
+    [(ngModel)]="nombre"
+    required
+    minlength="2"
+    pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$"
+    #nombreCtrl="ngModel">
+
+  <!-- POPUP -->
+  <div class="popup-error" *ngIf="nombreCtrl.invalid && nombreCtrl.touched">
+
+    <span *ngIf="nombreCtrl.errors?.['required']">
+      El nombre es obligatorio
+    </span>
+
+    <span *ngIf="nombreCtrl.errors?.['minlength']">
+      Mínimo 2 letras
+    </span>
+
+    <span *ngIf="nombreCtrl.errors?.['pattern']">
+      Solo letras permitidas
+    </span>
+
+  </div>
+</div>
+
+<div class="campo">
+  <label>Apellidos:</label>
+
+  <input
+    type="text"
+    name="apellido"
+    [(ngModel)]="apellido"
+    required
+    minlength="2"
+    pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$"
+    #apellidoCtrl="ngModel">
+
+  <!-- POPUP -->
+  <div class="popup-error" *ngIf="apellidoCtrl.invalid && apellidoCtrl.touched">
+
+    <span *ngIf="apellidoCtrl.errors?.['required']">
+      El Apellido es obligatorio
+    </span>
+
+    <span *ngIf="apellidoCtrl.errors?.['minlength']">
+      Mínimo 2 letras
+    </span>
+
+    <span *ngIf="apellidoCtrl.errors?.['pattern']">
+      Solo letras permitidas
+    </span>
+
+  </div>
+</div>
+
+
+
+<div class="campo">
+  <label>Email:</label>
+
+  <input
+    type="email"
+    name="email"
+    [(ngModel)]="email"
+    required
+    pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+    #emailCtrl="ngModel">
+
+  <div class="popup-error" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+    Email inválido
+  </div>
+</div>
+
+
+<div class="campo">
+  <label>Teléfono:</label>
+
+  <input
+    type="text"
+    name="telefono"
+    [(ngModel)]="telefono"
+    required
+    pattern="^[0-9]{9}$"
+    #telCtrl="ngModel">
+
+  <div class="popup-error" *ngIf="telCtrl.invalid && telCtrl.touched">
+    Debe tener 9 dígitos
+  </div>
+</div>
+
+
+  <label class="check-line">
+    <input type="checkbox" name="interesCarrera" [(ngModel)]="interesCarrera">
+    <span>Deseo información sobre carrera</span>
+  </label>
+
+  <select name="campoCarrera" [(ngModel)]="campoCarrera" [disabled]="!interesCarrera">
+    <option value="">Seleccione campo</option>
+    <option value="ingenierias">Ingenierías</option>
+    <option value="administracion">Administración</option>
+  </select>
+
+  <label class="check-line">
+    <input type="checkbox" name="interesCurso" value="Cursos" [(ngModel)]="interesCurso">
+    <span>Deseo información sobre cursos</span>
+  </label>
+
+<select name="campoCurso" [(ngModel)]="campoCurso" [disabled]="!interesCurso">
+    <option value="">Seleccione curso</option>
+    <option value="ingenierias">Desarrollo web</option>
+    <option value="administracion">Phyton</option>
+  </select>
+
+  <label class="check-line">
+    <input type="checkbox" name="terminos" [(ngModel)]="terminos" required>
+    <span>Acepto términos y condiciones</span>
+  </label>
+
+  <button type="submit">SOLICITAR INFORMACION</button>
+
+</form>
+
+<dialog #modal>
+  <p #mensajeModal></p>
+  <button (click)="cerrarModal()">Cerrar</button>
+</dialog>
